@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CMCH Vazhikatti</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #eef2f6;
+      margin: 0;
+      padding: 14px;
+      color: #1e293b;
+    }
+    .app-card {
+      max-width: 480px;
+      margin: auto;
+      background: #ffffff;
+      padding: 18px;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .mini-tag {
+      font-size: 12px;
+      color: #64748b;
+      font-weight: 600;
+    }
+    .lang-group {
+      display: flex;
+      gap: 6px;
+    }
+    .lang-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: #0f766e;
+      color: #ffffff;
+      border-color: #0f766e;
+    }
+
+    /* OP Timing Box right under English/Tamil toggle */
+    .op-banner {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .op-time-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .op-status-badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .status-open {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .status-closed {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    h1 {
+      color: #0f766e;
+      font-size: 22px;
+      margin: 12px 0 4px;
+    }
+    p.sub {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: #475569;
+      line-height: 1.45;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #e2e8f0;
+      margin: 14px 0;
+    }
+    h3 {
+      margin: 14px 0 8px;
+      font-size: 15.5px;
+      color: #0f172a;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 9px;
+    }
+    .btn-main { background: #0f766e; color: #fff; }
+    .btn-q { background: #2563eb; color: #fff; }
+    .btn-r { background: #dc2626; color: #fff; }
+    .btn-s { background: #16a34a; color: #fff; }
+    .btn-voice { background: #f59e0b; color: #1e293b; }
+    .btn-back { background: #64748b; color: #fff; }
+    .btn-mic {
+      width: 100%;
+      padding: 9px;
+      margin-top: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    /* Searchable Dropdown with Arrow */
+    .field-label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-top: 12px;
+      margin-bottom: 5px;
+      color: #1e293b;
+    }
+    .combo-wrapper {
+      position: relative;
+    }
+    .combo-box {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid #94a3b8;
+      border-radius: 10px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+    .combo-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 11px 12px;
+      font-size: 14px;
+      color: #0f172a;
+      background: transparent;
+    }
+    .arrow-btn {
+      border: none;
+      border-left: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #0f172a;
+    }
+    .arrow-btn:hover {
+      background: #e2e8f0;
+    }
+    .dropdown-list {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      margin-top: 4px;
+      max-height: 220px;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1.5px solid #0f766e;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.14);
+      z-index: 30;
+    }
+    .dropdown-item {
+      padding: 10px 12px;
+      font-size: 13.5px;
+      cursor: pointer;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .dropdown-item:last-child {
+      border-bottom: none;
+    }
+    .dropdown-item:hover {
+      background: #ccfbf1;
+    }
+    .selected-pill {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #0f766e;
+      font-weight: 600;
+    }
+
+    .concept-card {
+      background: #f8fafc;
+      border-left: 4px solid #0f766e;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .voice-note {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    /* FAQ Accordion */
+    .faq-box {
+      margin-bottom: 14px;
+    }
+    .faq-item {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: #f1f5f9;
+      border: none;
+      padding: 11px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .faq-a {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #334155;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      line-height: 1.5;
+    }
+
+    textarea, input[type="text"] {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+    .feed-item {
+      background: #f1f5f9;
+      padding: 10px;
+      border-radius: 8px;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<div class="app-card">
+  <!-- Language Toggle -->
+  <div class="top-bar">
+    <span class="mini-tag" id="t-proto">CMCH Student Prototype</span>
+    <div class="lang-group">
+      <button id="btn-en" class="lang-btn active" onclick="setLang('en')">English</button>
+      <button id="btn-ta" class="lang-btn" onclick="setLang('ta')">தமிழ்</button>
+    </div>
+  </div>
+
+  <!-- OP Timing Status Directly Under Language Switcher -->
+  <div class="op-banner">
+    <span class="op-time-text" id="t-op-label">OP Time: 7:00 AM to 12:00 PM</span>
+    <span id="op-status-badge" class="op-status-badge status-open">OPENED</span>
+  </div>
+
+  <!-- SCREEN 1: HOME -->
+  <div id="screen-home">
+    <h1 id="t-title">🏥 CMCH Vazhikatti</h1>
+    <p class="sub" id="t-sub">Simple campus guide &amp; patient voice tool for Coimbatore Medical College Hospital.</p>
+    <hr>
+
+    <h3 id="t-sec-find">Find Department / Place</h3>
+    <button class="btn btn-main" onclick="openDeptScreen()" id="t-btn-where">
+      Where is my dept? →
+    </button>
+
+    <h3 id="t-sec-voice">Improve CMCH</h3>
+    <button class="btn btn-q" onclick="openForm('question')" id="t-btn-q">❓ Ask a Question</button>
+    <button class="btn btn-r" onclick="openForm('report')" id="t-btn-r">⚠️ Report an Issue</button>
+    <button class="btn btn-s" onclick="openForm('suggest')" id="t-btn-s">💡 Share a Suggestion</button>
+  </div>
+
+  <!-- SCREEN 2: WHERE IS MY DEPT -->
+  <div id="screen-dept" class="hidden">
+    <h1 id="t-dept-head">🧭 Where is My Dept?</h1>
+    <p class="sub" id="t-dept-hint">Click ▼ to pick, or type serial number (1–15) or keyword like "bone", "scan", "canteen".</p>
+
+    <!-- Place 1: Where am I standing? -->
+    <label class="field-label" id="t-lbl-from">Where am I standing?</label>
+    <div class="combo-wrapper" id="wrap-from">
+      <div class="combo-box">
+        <input type="text" id="input-from" class="combo-input"
+               placeholder="Type serial no. or keyword (e.g. bone)..."
+               oninput="filterPlaces('from')"
+               onfocus="showList('from')">
+        <button type="button" class="arrow-btn" onclick="toggleList('from')" aria-label="Toggle list">▼</button>
+      </div>
+      <div id="list-from" class="dropdown-list hidden"></div>
+    </div>
+    <div id="selected-from-text" class="selected-pill"></div>
+
+    <!-- Place 2: Where do I want to go? -->
+    <label class="field-label" id="t-lbl-to">Where do I want to go?</label>
+    <div class="combo-wrapper" id="wrap-to">
+      <div class="combo-box">
+        <input type="text" id="input-to" class="combo-input"
+               placeholder="Type serial no. or keyword (e.g. bone)..."
+               oninput="filterPlaces('to')"
+               onfocus="showList('to')">
+        <button type="button" class="arrow-btn" onclick="toggleList('to')" aria-label="Toggle list">▼</button>
+      </div>
+      <div id="list-to" class="dropdown-list hidden"></div>
+    </div>
+    <div id="selected-to-text" class="selected-pill"></div>
+
+    <!-- Voice Search -->
+    <button type="button" class="btn-mic" onclick="startVoiceSearch()" id="t-voice-search-btn">
+      🎤 Voice Search Destination
+    </button>
+    <div id="voice-search-msg" class="voice-note"></div>
+
+    <!-- Concept / Route Summary -->
+    <div id="directions-box"></div>
+
+    <button type="button" class="btn btn-voice" onclick="speakSlowly()" id="t-speak-btn">
+      🔊 Listen Slowly (English / தமிழ்)
+    </button>
+    <div id="audio-status" class="voice-note"></div>
+
+    <button type="button" class="btn btn-back" onclick="showScreen('screen-home')" id="t-back-home1">
+      ← Back
+    </button>
+  </div>
+
+  <!-- SCREEN 3: QUESTION / ISSUE / SUGGESTION -->
+  <div id="screen-form" class="hidden">
+    <h1 id="form-heading">Ask a Question</h1>
+    <p class="sub" id="form-sub">Share your question, issue, or suggestion for CMCH.</p>
+
+    <!-- 20 Patient FAQs (Shown on "Ask a Question") -->
+    <div id="faq-section" class="faq-box hidden">
+      <h3 id="t-faq-title" style="margin-top:0;">📋 20 Patient FAQs (CMCH / Coimbatore GH)</h3>
+      <div id="faq-list"></div>
+      <hr>
+      <h3 id="t-ask-custom">Ask a New Question</h3>
+    </div>
+
+    <input type="text" id="fb-place" placeholder="Department / Room / Area (Optional)">
+    <textarea id="fb-msg" rows="4" placeholder="Write here..."></textarea>
+    <button type="button" class="btn btn-main" onclick="saveFeedback()" id="t-fb-submit">Submit</button>
+
+    <h3 id="t-fb-recent">Recent Entries (Demo)</h3>
+    <div id="fb-list">
+      <div class="feed-item"><strong>[Suggestion]</strong> Clearer arrows between Old Block and New Block.</div>
+    </div>
+
+    <button type="button" class="btn btn-back" onclick="showScreen('screen-home')" id="t-back-home2">
+      ← Back
+    </button>
+  </div>
+</div>
+
+<script>
+  // First 3 places: NO serial number
+  const topPlaces = [
+    {
+      id: "gate1",
+      noSerial: true,
+      en: "Main Entrance 1",
+      ta: "முதன்மை நுழைவாயில் 1",
+      keywords: "entrance 1 gate 1 main trichy road",
+      area_en: "Main Gate 1 area",
+      area_ta: "முதன்மை வாயில் 1 பகுதி"
+    },
+    {
+      id: "gate2",
+      noSerial: true,
+      en: "Main Entrance 2",
+      ta: "முதன்மை நுழைவாயில் 2",
+      keywords: "entrance 2 gate 2 side",
+      area_en: "Main Gate 2 area",
+      area_ta: "முதன்மை வாயில் 2 பகுதி"
+    },
+    {
+      id: "opcounter",
+      noSerial: true,
+      en: "OP Counter",
+      ta: "OP பதிவு மையம்",
+      keywords: "op counter registration slip token",
+      area_en: "OP Registration area",
+      area_ta: "OP பதிவு மைய பகுதி"
+    }
+  ];
+
+  // 15 Numbered Departments (1 to 15)
+  const numberedDepts = [
+    { num: 1, id: "ortho", en: "Ortho (Bone)", ta: "எலும்பு சிகிச்சை (Ortho)", keywords: "ortho bone fracture joint", area_en: "Ortho Block", area_ta: "எலும்பு சிகிச்சை பிரிவு" },
+    { num: 2, id: "gynae", en: "Gynaecology (Uterus)", ta: "மகப்பேறு மருத்துவம் (கருப்பை)", keywords: "gynae gynaecology women uterus karuppai", area_en: "Gynaecology Wing", area_ta: "மகப்பேறு பிரிவு" },
+    { num: 3, id: "genmed", en: "General Medicine", ta: "பொது மருத்துவம்", keywords: "general medicine fever op", area_en: "General Medicine OP", area_ta: "பொது மருத்துவ OP" },
+    { num: 4, id: "emergency", en: "Emergency Ward", ta: "அவசர சிகிச்சை பிரிவு", keywords: "emergency casualty urgent ward", area_en: "Emergency / Casualty Block", area_ta: "அவசர சிகிச்சை பிரிவு" },
+    { num: 5, id: "canteen", en: "Mani's Canteen", ta: "மணி உணவகம் (Canteen)", keywords: "mani canteen food tea tiffin", area_en: "Canteen area", area_ta: "உணவக பகுதி" },
+    { num: 6, id: "blood", en: "Blood Sample Collecting Place", ta: "ரத்த மாதிரி சேகரிப்பு மையம்", keywords: "blood sample lab test collection", area_en: "Clinical Lab Block", area_ta: "பரிசோதனை மையம்" },
+    { num: 7, id: "ctscan", en: "CT Scan", ta: "CT ஸ்கேன் (CT Scan)", keywords: "ct scan radiology", area_en: "Imaging / Scan Block", area_ta: "ஸ்கேன் பிரிவு" },
+    { num: 8, id: "mriscan", en: "MRI Scan", ta: "MRI ஸ்கேன் (MRI Scan)", keywords: "mri scan mri", area_en: "Imaging / Scan Block", area_ta: "ஸ்கேன் பிரிவு" },
+    { num: 9, id: "cash", en: "Cash Counter", ta: "பணம் செலுத்தும் மையம் (Cash Counter)", keywords: "cash counter payment fee billing", area_en: "Main Administrative / Billing Wing", area_ta: "நிர்வாக / பணம் செலுத்தும் பகுதி" },
+    { num: 10, id: "cancer", en: "Cancer Ward", ta: "புற்றுநோய் பிரிவு (Cancer Ward)", keywords: "cancer oncology ward", area_en: "Oncology / Cancer Wing", area_ta: "புற்றுநோய் பிரிவு" },
+    { num: 11, id: "paed", en: "Paediatrics (Child Care)", ta: "குழந்தைகள் நலப் பிரிவு", keywords: "child kids baby paediatrics", area_en: "Paediatrics Wing", area_ta: "குழந்தைகள் பிரிவு" },
+    { num: 12, id: "cardio", en: "Cardiology (Heart)", ta: "இதய நோய் பிரிவு (Heart)", keywords: "heart cardio chest bp", area_en: "Cardiology Wing", area_ta: "இதய நோய் பிரிவு" },
+    { num: 13, id: "ent", en: "ENT (Ear, Nose, Throat)", ta: "காது, மூக்கு, தொண்டை (ENT)", keywords: "ent ear nose throat", area_en: "ENT Wing", area_ta: "ENT பிரிவு" },
+    { num: 14, id: "eye", en: "Ophthalmology (Eye)", ta: "கண் மருத்துவப் பிரிவு", keywords: "eye vision ophthalmology", area_en: "Eye Wing", area_ta: "கண் மருத்துவ பிரிவு" },
+    { num: 15, id: "pharmacy", en: "Pharmacy (Free Medicine)", ta: "இலவச மருந்தகம் (Pharmacy)", keywords: "pharmacy medicine medical tablet", area_en: "Pharmacy Counter", area_ta: "மருந்தக பகுதி" }
+  ];
+
+  const allPlaces = [...topPlaces, ...numberedDepts];
+
+  // 20 Patient FAQs – Coimbatore Medical College Hospital (CMCH / Coimbatore GH)
+  const faqs = [
+    {
+      q_en: "1. Where is Coimbatore GH (CMCH) located?",
+      a_en: "It is located on Trichy Road, Gopalapuram, Coimbatore – 641018, right next to the Coimbatore Junction Railway Station.",
+      q_ta: "1. கோவை அரசு மருத்துவமனை (CMCH) எங்கு அமைந்துள்ளது?",
+      a_ta: "இது கோயம்புத்தூர் – 641018, கோபாலபுரத்தில் திருச்சி சாலையில், கோயம்புத்தூர் சந்திப்பு ரயில் நிலையத்திற்கு மிக அருகில் அமைந்துள்ளது."
+    },
+    {
+      q_en: "2. Is treatment free at CMCH?",
+      a_en: "Yes. Outpatient (OP) consultations, basic blood tests, X-rays, general ward stays, and essential medicines are provided completely free of cost to the public.",
+      q_ta: "2. CMCH-ல் சிகிச்சை இலவசமா?",
+      a_ta: "ஆம். வெளிநோயாளி (OP) ஆலோசனை, அடிப்படை ரத்தப் பரிசோதனைகள், எக்ஸ்-ரே, பொது வார்டு தங்கும் வசதி மற்றும் அத்தியாவசிய மருந்துகள் பொதுமக்களுக்கு முற்றிலும் இலவசமாக வழங்கப்படுகின்றன."
+    },
+    {
+      q_en: "3. What are the Outpatient Department (OPD) timings?",
+      a_en: "General OPD registration usually begins early in the morning around 7:30 AM, and doctor consultations generally run from 8:00 AM to 12:00 PM / 2:00 PM (varies slightly by department). It is best to arrive before 8:30 AM to beat the crowd.",
+      q_ta: "3. வெளிநோயாளி பிரிவு (OPD) நேரங்கள் என்ன?",
+      a_ta: "பொது OPD பதிவு காலை சுமார் 7:30 மணிக்கு தொடங்கும்; மருத்துவர் ஆலோசனை பொதுவாக காலை 8:00 முதல் நண்பகல் 12:00 / பிற்பகல் 2:00 வரை நடைபெறும் (பிரிவுக்கு ஏற்ப சற்று மாறுபடலாம்). கூட்டத்தைத் தவிர்க்க காலை 8:30 மணிக்கு முன் வருவது நல்லது."
+    },
+    {
+      q_en: "4. Is the hospital open on Sundays and public holidays?",
+      a_en: "Yes. Emergency and casualty services operate 24/7. A general Sunday OPD also runs in the morning (typically 8:00 AM to 2:00 PM), though specialized super-specialty clinics operate mainly on weekdays.",
+      q_ta: "4. ஞாயிற்றுக்கிழமை மற்றும் அரசு விடுமுறை நாட்களில் மருத்துவமனை திறந்திருக்குமா?",
+      a_ta: "ஆம். அவசர சிகிச்சை பிரிவு 24 மணி நேரமும் செயல்படும். ஞாயிற்றுக்கிழமையும் காலை (பொதுவாக 8:00 முதல் பிற்பகல் 2:00 வரை) பொது OPD செயல்படும்; சிறப்பு பிரிவுகள் முக்கியமாக வார நாட்களில் செயல்படும்."
+    },
+    {
+      q_en: "5. What documents should I bring for my first visit?",
+      a_en: "Carry your Aadhaar card, any previous medical records, old prescriptions, and scan/lab reports. If you have a CMCHIS (Chief Minister's Health Insurance) or PM-JAY card, bring that along as well.",
+      q_ta: "5. முதல் வருகையின் போது என்ன ஆவணங்கள் கொண்டு வர வேண்டும்?",
+      a_ta: "ஆதார் அட்டை, முந்தைய மருத்துவ ஆவணங்கள், பழைய மருந்துச் சீட்டுகள் மற்றும் ஸ்கேன்/பரிசோதனை அறிக்கைகளைக் கொண்டு வரவும். முதல்வர் காப்பீட்டுத் திட்ட (CMCHIS) அல்லது PM-JAY அட்டை இருந்தால் அதையும் எடுத்து வரவும்."
+    },
+    {
+      q_en: "6. How do I get an OP slip (registration)?",
+      a_en: "Go to the main OP registration counter near the entrance, provide your name, age, and basic details (or Aadhaar), and collect your free OP slip. Proceed to the specific department room number written on the slip.",
+      q_ta: "6. OP சீட்டு (பதிவு) எப்படி பெறுவது?",
+      a_ta: "நுழைவாயிலுக்கு அருகிலுள்ள பிரதான OP பதிவு மையத்திற்குச் சென்று, பெயர், வயது மற்றும் அடிப்படை விவரங்களை (அல்லது ஆதார்) அளித்து இலவச OP சீட்டைப் பெறவும். அதில் குறிப்பிடப்பட்டுள்ள பிரிவு அறை எண்ணிற்குச் செல்லவும்."
+    },
+    {
+      q_en: "7. Are Chief Minister’s Comprehensive Health Insurance Scheme (CMCHIS) and Ayushman Bharat (PM-JAY) accepted here?",
+      a_en: "Yes. CMCH is empaneled under both CMCHIS and AB PM-JAY for cashless surgeries, ICU care, and specialized procedures. Visit the dedicated insurance helpdesk inside the hospital for approval.",
+      q_ta: "7. முதல்வரின் விரிவான மருத்துவக் காப்பீட்டுத் திட்டம் (CMCHIS) மற்றும் ஆயுஷ்மான் பாரத் (PM-JAY) இங்கு ஏற்றுக்கொள்ளப்படுமா?",
+      a_ta: "ஆம். கட்டணமில்லா அறுவை சிகிச்சைகள், ICU பராமரிப்பு மற்றும் சிறப்பு சிகிச்சைகளுக்கு CMCH இரு திட்டங்களிலும் இணைக்கப்பட்டுள்ளது. ஒப்புதலுக்கு மருத்துவமனையிலுள்ள காப்பீட்டு உதவி மையத்தை அணுகவும்."
+    },
+    {
+      q_en: "8. Does CMCH have 24/7 emergency and accident care?",
+      a_en: "Yes. The Trauma and Emergency Care ward operates round-the-clock with dedicated doctors, nurses, and ambulance support.",
+      q_ta: "8. CMCH-ல் 24/7 அவசர மற்றும் விபத்து சிகிச்சை உள்ளதா?",
+      a_ta: "ஆம். விபத்து மற்றும் அவசர சிகிச்சைப் பிரிவு 24 மணி நேரமும் மருத்துவர்கள், செவிலியர்கள் மற்றும் ஆம்புலன்ஸ் வசதியுடன் செயல்படுகிறது."
+    },
+    {
+      q_en: "9. What major departments and specialties are available?",
+      a_en: "CMCH covers almost all specialties, including General Medicine, General Surgery, Orthopedics, Pediatrics, Obstetrics & Gynecology, Cardiology, Neurology, Oncology (Cancer care), Nephrology (Dialysis), Eye (Ophthalmology), ENT, Dermatology, and Psychiatry.",
+      q_ta: "9. என்னென்ன முக்கியப் பிரிவுகள் மற்றும் சிறப்பு சிகிச்சைகள் உள்ளன?",
+      a_ta: "பொது மருத்துவம், பொது அறுவை சிகிச்சை, எலும்பு சிகிச்சை, குழந்தைகள் நலம், மகப்பேறு மருத்துவம், இதய நோய், நரம்பியல், புற்றுநோய் சிகிச்சை, சிறுநீரகம்/டயாலிசிஸ், கண், காது-மூக்கு-தொண்டை, தோல் மற்றும் மனநலப் பிரிவுகள் உள்ளிட்ட பல சிறப்புப் பிரிவுகள் உள்ளன."
+    },
+    {
+      q_en: "10. Are MRI, CT scans, and lab tests available inside the hospital?",
+      a_en: "Yes. Diagnostic facilities like blood tests, ECG, X-ray, Ultrasound, CT scan, and MRI are available inside the campus. Basic tests are free; advanced scans may have nominal charges or are covered free under government insurance schemes.",
+      q_ta: "10. MRI, CT ஸ்கேன் மற்றும் பரிசோதனைகள் மருத்துவமனைக்குள்ளேயே கிடைக்குமா?",
+      a_ta: "ஆம். ரத்தப் பரிசோதனை, ECG, எக்ஸ்-ரே, அல்ட்ராசவுண்ட், CT ஸ்கேன் மற்றும் MRI வசதிகள் வளாகத்திற்குள்ளேயே உள்ளன. அடிப்படைப் பரிசோதனைகள் இலவசம்; சில சிறப்பு ஸ்கேன்களுக்கு குறைந்த கட்டணம் அல்லது காப்பீட்டுத் திட்டத்தின் கீழ் இலவசமாகும்."
+    },
+    {
+      q_en: "11. Are medicines provided for free?",
+      a_en: "Yes. Doctors prescribe medicines from the hospital pharmacy, which are issued free of cost at the pharmacy counters inside the campus.",
+      q_ta: "11. மருந்துகள் இலவசமாக வழங்கப்படுகின்றனவா?",
+      a_ta: "ஆம். மருத்துவர்கள் பரிந்துரைக்கும் மருந்துகள் மருத்துவமனை வளாகத்திலுள்ள மருந்தக கவுண்டர்களில் இலவசமாக வழங்கப்படுகின்றன."
+    },
+    {
+      q_en: "12. What are the visiting hours for admitted patients?",
+      a_en: "General visiting hours are strictly restricted to 4:00 PM to 6:00 PM daily to prevent overcrowding and maintain hygiene.",
+      q_ta: "12. உள்நோயாளிகளைப் பார்க்க அனுமதிக்கப்படும் நேரம் என்ன?",
+      a_ta: "கூட்ட நெரிசலைத் தவிர்க்கவும் சுகாதாரத்தைப் பேணவும் பொது பார்வையாளர் நேரம் தினமும் மாலை 4:00 முதல் மாலை 6:00 வரை மட்டுமே."
+    },
+    {
+      q_en: "13. Can a family member stay with an admitted patient?",
+      a_en: "Yes, one attendant is usually permitted per patient, and an official Attender Pass is issued by the ward/security desk. Only pass holders are allowed inside wards outside visiting hours.",
+      q_ta: "13. உள்நோயாளியுடன் குடும்ப உறுப்பினர் தங்க அனுமதியுண்டா?",
+      a_ta: "ஆம், நோயாளிக்கு ஒரு துணையாளர் (Attender) பொதுவாக அனுமதிக்கப்படுவார்; வார்டு/பாதுகாப்பு பிரிவில் உதவியாளர் பாஸ் வழங்கப்படும். பார்வையாளர் நேரத்திற்கு வெளியே பாஸ் உள்ளவர்கள் மட்டுமே வார்டுக்குள் செல்ல முடியும்."
+    },
+    {
+      q_en: "14. Are food and drinking water available for patients and attenders?",
+      a_en: "Admitted patients are provided free meals (breakfast, lunch, and dinner) according to their medical diet. Attenders can buy subsidized food at the Amma Unavagam / hospital canteen on campus. Drinking water facilities are available near major blocks.",
+      q_ta: "14. நோயாளிகள் மற்றும் துணையாளர்களுக்கு உணவு மற்றும் குடிநீர் கிடைக்குமா?",
+      a_ta: "உள்நோயாளிகளுக்கு மருத்துவ உணவிற்கு ஏற்ப காலை, மதியம், இரவு உணவுகள் இலவசமாக வழங்கப்படும். துணையாளர்கள் அம்மா உணவகம் அல்லது வளாக உணவகத்தில் குறைந்த விலையில் உணவு பெறலாம். முக்கிய கட்டிடங்கள் அருகே குடிநீர் வசதி உள்ளது."
+    },
+    {
+      q_en: "15. Is there a blood bank at CMCH?",
+      a_en: "Yes, CMCH has a full-fledged 24/7 blood bank. For planned surgeries, family members may be asked to arrange voluntary blood replacement donors.",
+      q_ta: "15. CMCH-ல் ரத்த வங்கி உள்ளதா?",
+      a_ta: "ஆம், 24 மணி நேரமும் செயல்படும் ரத்த வங்கி உள்ளது. திட்டமிடப்பட்ட அறுவை சிகிச்சைகளுக்கு குடும்பத்தினர் தன்னார்வ ரத்த தானம் அளிப்பவர்களை ஏற்பாடு செய்ய வேண்டியிருக்கலாம்."
+    },
+    {
+      q_en: "16. Is the hospital wheelchair-accessible?",
+      a_en: "Yes. Wheelchair-accessible ramps, lifts, and patient trolleys are available near the OP block, emergency entrance, and major wards.",
+      q_ta: "16. மாற்றுத்திறனாளிகள் மற்றும் சக்கர நாற்காலிக்கு ஏற்ற வசதிகள் உள்ளனவா?",
+      a_ta: "ஆம். OP பிரிவு, அவசர நுழைவாயில் மற்றும் முக்கிய வார்டுகள் அருகே சாய்வுதளங்கள் (Ramps), லிஃப்ட்கள் மற்றும் நோயாளி தள்ளுவண்டிகள் உள்ளன."
+    },
+    {
+      q_en: "17. Is parking available at the hospital?",
+      a_en: "Limited two-wheeler and four-wheeler parking is available inside the campus, though it gets crowded during morning OP hours. Public transport (buses and trains) is very convenient as the hospital is right next to the railway station and major bus stops.",
+      q_ta: "17. மருத்துவமனையில் வாகன நிறுத்துமிடம் (Parking) உள்ளதா?",
+      a_ta: "வளாகத்திற்குள் குறைந்த எண்ணிக்கையில் இருசக்கர மற்றும் நான்கு சக்கர வாகன நிறுத்துமிடம் உள்ளது; காலை OP நேரத்தில் கூட்டம் அதிகமாக இருக்கும். ரயில் நிலையம் மற்றும் பேருந்து நிறுத்தங்களுக்கு அருகில் இருப்பதால் பொதுப் போக்குவரத்து மிகவும் வசதியானது."
+    },
+    {
+      q_en: "18. How do I reach CMCH by bus or train?",
+      a_en: "By train: Get down at Coimbatore Junction (Main Railway Station); the hospital is within walking distance (under 5 minutes). By bus: Any city bus going toward Railway Station, Town Hall, Ukkadam, or Singanallur via Trichy Road stops right outside or near the hospital.",
+      q_ta: "18. பேருந்து அல்லது ரயிலில் CMCH எப்படி செல்வது?",
+      a_ta: "ரயிலில்: கோவை சந்திப்பு ரயில் நிலையத்தில் இறங்கினால் 5 நிமிட நடைதூரத்தில் மருத்துவமனை உள்ளது. பேருந்தில்: திருச்சி சாலை வழியாக ரயில் நிலையம், டவுன்ஹால், உக்கடம் அல்லது சிங்காநல்லூர் செல்லும் நகரப் பேருந்துகள் மருத்துவமனை அருகே நிற்கும்."
+    },
+    {
+      q_en: "19. Is there a helpdesk if I don't know which department to visit?",
+      a_en: "Yes. May I Help You counters, security staff, and nursing desks near the main OP entrance guide patients to the correct block and room number.",
+      q_ta: "19. எந்தப் பிரிவுக்குச் செல்ல வேண்டும் எனத் தெரியாவிட்டால் உதவி மையம் உள்ளதா?",
+      a_ta: "ஆம். பிரதான OP நுழைவாயிலுக்கு அருகிலுள்ள உதவி மையங்கள், பாதுகாப்பு ஊழியர்கள் மற்றும் செவிலியர் பிரிவுகள் சரியான கட்டிடம் மற்றும் அறை எண்ணுக்கு வழிகாட்ட உதவும்."
+    },
+    {
+      q_en: "20. What is the general contact number for CMCH?",
+      a_en: "You can reach the hospital enquiry desk at 0422-2301393 (or dial 108 for medical emergencies and 104 for Tamil Nadu health helpline/CMCHIS queries).",
+      q_ta: "20. CMCH பொதுத் தொடர்பு எண் என்ன?",
+      a_ta: "மருத்துவமனை விசாரணை மையத்தை 0422-2301393 என்ற எண்ணில் தொடர்பு கொள்ளலாம் (மருத்துவ அவசர உதவிக்கு 108 மற்றும் தமிழ்நாடு சுகாதார/CMCHIS உதவிக்கு 104 எண்ணையும் அழைக்கலாம்)."
+    }
+  ];
+
+  let lang = "en";
+  let selectedFrom = allPlaces[0]; // Main Entrance 1
+  let selectedTo = allPlaces[3];   // 1. Ortho (Bone)
+  let formMode = "question";
+
+  function formatLabel(place) {
+    if (place.noSerial) {
+      return lang === "en" ? place.en : place.ta;
+    }
+    return lang === "en" ? `${place.num}. ${place.en}` : `${place.num}. ${place.ta}`;
+  }
+
+  function isOpCurrentlyOpen() {
+    const now = new Date();
+    const totalMinutes = now.getHours() * 60 + now.getMinutes();
+    // 7:00 AM = 420 mins, 12:00 PM = 720 mins
+    return totalMinutes >= 420 && totalMinutes <= 720;
+  }
+
+  function updateOpBanner() {
+    const open = isOpCurrentlyOpen();
+    const badge = document.getElementById("op-status-badge");
+    const opLabel = document.getElementById("t-op-label");
+
+    opLabel.innerText = lang === "en"
+      ? "OP Time: 7:00 AM to 12:00 PM"
+      : "OP நேரம்: காலை 7:00 முதல் மதியம் 12:00 வரை";
+
+    if (open) {
+      badge.innerText = lang === "en" ? "OPENED" : "திறந்துள்ளது";
+      badge.className = "op-status-badge status-open";
+    } else {
+      badge.innerText = lang === "en" ? "CLOSED" : "மூடப்பட்டுள்ளது";
+      badge.className = "op-status-badge status-closed";
+    }
+  }
+
+  function showScreen(id) {
+    ["screen-home", "screen-dept", "screen-form"].forEach(s => {
+      document.getElementById(s).classList.add("hidden");
+    });
+    document.getElementById(id).classList.remove("hidden");
+    closeAllLists();
+  }
+
+  function openDeptScreen() {
+    showScreen("screen-dept");
+    document.getElementById("input-from").value = formatLabel(selectedFrom);
+    document.getElementById("input-to").value = formatLabel(selectedTo);
+    updateSelectionTexts();
+    renderDirections();
+  }
+
+  function closeAllLists() {
+    document.getElementById("list-from").classList.add("hidden");
+    document.getElementById("list-to").classList.add("hidden");
+  }
+
+  function showList(which) {
+    closeAllLists();
+    renderDropdownItems(which, "");
+    document.getElementById("list-" + which).classList.remove("hidden");
+  }
+
+  function toggleList(which) {
+    const listEl = document.getElementById("list-" + which);
+    const isHidden = listEl.classList.contains("hidden");
+    closeAllLists();
+    if (isHidden) {
+      renderDropdownItems(which, "");
+      listEl.classList.remove("hidden");
+    }
+  }
+
+  function filterPlaces(which) {
+    const query = document.getElementById("input-" + which).value.trim().toLowerCase();
+    renderDropdownItems(which, query);
+    document.getElementById("list-" + which).classList.remove("hidden");
+  }
+
+  function renderDropdownItems(which, query) {
+    const listEl = document.getElementById("list-" + which);
+    const matches = allPlaces.filter(p => {
+      if (!query) return true;
+      const numStr = p.num ? String(p.num) : "";
+      return (
+        numStr === query ||
+        p.en.toLowerCase().includes(query) ||
+        p.ta.toLowerCase().includes(query) ||
+        p.keywords.toLowerCase().includes(query)
+      );
+    });
+
+    if (matches.length === 0) {
+      listEl.innerHTML = `<div class="dropdown-item">${lang === "en" ? "No matching place found" : "பொருத்தமான இடம் இல்லை"}</div>`;
+      return;
+    }
+
+    listEl.innerHTML = matches.map(p => `
+      <div class="dropdown-item" onclick="selectPlace('${which}', '${p.id}')">
+        ${formatLabel(p)}
+      </div>
+    `).join("");
+  }
+
+  function selectPlace(which, id) {
+    const chosen = allPlaces.find(p => p.id === id);
+    if (!chosen) return;
+
+    if (which === "from") {
+      selectedFrom = chosen;
+      document.getElementById("input-from").value = formatLabel(chosen);
+    } else {
+      selectedTo = chosen;
+      document.getElementById("input-to").value = formatLabel(chosen);
+    }
+
+    closeAllLists();
+    updateSelectionTexts();
+    renderDirections();
+  }
+
+  function updateSelectionTexts() {
+    document.getElementById("selected-from-text").innerText =
+      (lang === "en" ? "Selected: " : "தேர்வு: ") + formatLabel(selectedFrom);
+    document.getElementById("selected-to-text").innerText =
+      (lang === "en" ? "Selected: " : "தேர்வு: ") + formatLabel(selectedTo);
+  }
+
+  function getConceptText() {
+    if (selectedFrom.id === selectedTo.id) {
+      return {
+        en: `You are already at ${selectedTo.en}.`,
+        ta: `நீங்கள் ஏற்கனவே ${selectedTo.ta} இடத்தில் இருக்கிறீர்கள்.`
+      };
+    }
+
+    const fromEn = selectedFrom.noSerial ? selectedFrom.en : `${selectedFrom.num}. ${selectedFrom.en}`;
+    const toEn = selectedTo.noSerial ? selectedTo.en : `${selectedTo.num}. ${selectedTo.en}`;
+    const fromTa = selectedFrom.noSerial ? selectedFrom.ta : `${selectedFrom.num}. ${selectedFrom.ta}`;
+    const toTa = selectedTo.noSerial ? selectedTo.ta : `${selectedTo.num}. ${selectedTo.ta}`;
+
+    return {
+      en: `From ${fromEn}, head toward ${selectedTo.area_en} to reach ${toEn}. Follow the connecting pathways and building markers along the way.`,
+      ta: `${fromTa} இடத்திலிருந்து ${selectedTo.area_ta} நோக்கிச் சென்று ${toTa} அடையலாம். செல்லும் வழியில் உள்ள கட்டிட அடையாளங்களை கவனிக்கவும்.`
+    };
+  }
+
+  function renderDirections() {
+    const c = getConceptText();
+    const text = lang === "en" ? c.en : c.ta;
+    document.getElementById("directions-box").innerHTML = `<div class="concept-card">${text}</div>`;
+  }
+
+  function findTamilVoice() {
+    const voices = window.speechSynthesis.getVoices();
+    return voices.find(v => v.lang && v.lang.toLowerCase().startsWith("ta"));
+  }
+
+  function speakSlowly() {
+    const c = getConceptText();
+    const statusEl = document.getElementById("audio-status");
+
+    if (!("speechSynthesis" in window)) {
+      statusEl.innerText = lang === "en"
+        ? "Voice feature is not supported in this browser."
+        : "இந்த உலாவியில் குரல் வசதி இல்லை.";
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    if (lang === "ta") {
+      const tamilVoice = findTamilVoice();
+      if (!tamilVoice) {
+        statusEl.innerText = "தமிழ் குரல் (Tamil TTS) இந்த கணினியில் நிறுவப்படவில்லை. Windows Settings → Time & language → Speech பகுதியில் Tamil voice சேர்க்கவும்.";
+        return;
+      }
+      const utter = new SpeechSynthesisUtterance(c.ta);
+      utter.lang = "ta-IN";
+      utter.voice = tamilVoice;
+      utter.rate = 0.65;
+      utter.pitch = 1.0;
+      statusEl.innerText = "மெதுவாக தமிழ் ஒலி இயக்கப்படுகிறது...";
+      window.speechSynthesis.speak(utter);
+    } else {
+      const utter = new SpeechSynthesisUtterance(c.en);
+      utter.lang = "en-IN";
+      utter.rate = 0.65;
+      utter.pitch = 1.0;
+      statusEl.innerText = "Playing slow, clear English voice...";
+      window.speechSynthesis.speak(utter);
+    }
+  }
+
+  function startVoiceSearch() {
+    const msgEl = document.getElementById("voice-search-msg");
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!SpeechRec) {
+      msgEl.innerText = lang === "en"
+        ? "Voice search is not supported here. Please type a number (1–15) or keyword like 'bone' above."
+        : "குரல் தேடல் இங்கு ஆதரிக்கப்படவில்லை. மேலே எண் (1–15) அல்லது சொல்லுக்குறிப்பை தட்டச்சு செய்யவும்.";
+      return;
+    }
+
+    const rec = new SpeechRec();
+    rec.lang = lang === "en" ? "en-IN" : "ta-IN";
+    msgEl.innerText = lang === "en" ? "Listening... say department name or keyword (e.g. bone)..." : "கேட்கிறது... பிரிவின் பெயரைச் சொல்லவும்...";
+
+    rec.onresult = (event) => {
+      const spoken = event.results[0][0].transcript.toLowerCase();
+      document.getElementById("input-to").value = spoken;
+      filterPlaces("to");
+      msgEl.innerText = (lang === "en" ? "Heard: " : "கேட்டது: ") + `"${spoken}"`;
+    };
+
+    rec.onerror = () => {
+      msgEl.innerText = lang === "en"
+        ? "Could not capture voice. You can type directly in the box above."
+        : "குரலைப் பிடிக்க முடியவில்லை. மேலே உள்ள பெட்டியில் தட்டச்சு செய்யவும்.";
+    };
+
+    rec.start();
+  }
+
+  function renderFaqs() {
+    const container = document.getElementById("faq-list");
+    container.innerHTML = faqs.map((item, idx) => `
+      <div class="faq-item">
+        <button type="button" class="faq-q" onclick="toggleFaq(${idx})">
+          <span>${lang === "en" ? item.q_en : item.q_ta}</span>
+          <span>+</span>
+        </button>
+        <div id="faq-ans-${idx}" class="faq-a hidden">
+          ${lang === "en" ? item.a_en : item.a_ta}
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function toggleFaq(idx) {
+    const ans = document.getElementById("faq-ans-" + idx);
+    ans.classList.toggle("hidden");
+  }
+
+  function openForm(mode) {
+    formMode = mode;
+    const h = document.getElementById("form-heading");
+    const faqSec = document.getElementById("faq-section");
+
+    if (mode === "question") {
+      h.innerText = lang === "en" ? "❓ Ask a Question" : "❓ கேள்வி கேளுங்கள்";
+      faqSec.classList.remove("hidden");
+      document.getElementById("t-faq-title").innerText = lang === "en"
+        ? "📋 20 Patient FAQs (CMCH / Coimbatore GH)"
+        : "📋 20 நோயாளி கேள்வி-பதில்கள் (CMCH)";
+      document.getElementById("t-ask-custom").innerText = lang === "en"
+        ? "Ask a New Question"
+        : "புதிய கேள்வி கேட்கவும்";
+      renderFaqs();
+    } else if (mode === "report") {
+      h.innerText = lang === "en" ? "⚠️ Report an Issue" : "⚠️ புகார் பதிவு";
+      faqSec.classList.add("hidden");
+    } else {
+      h.innerText = lang === "en" ? "💡 Share a Suggestion" : "💡 ஆலோசனை வழங்க";
+      faqSec.classList.add("hidden");
+    }
+
+    document.getElementById("fb-msg").value = "";
+    showScreen("screen-form");
+  }
+
+  function saveFeedback() {
+    const msg = document.getElementById("fb-msg").value.trim();
+    const place = document.getElementById("fb-place").value.trim();
+    if (!msg) return;
+
+    const tagMap = {
+      question: lang === "en" ? "Question" : "கேள்வி",
+      report: lang === "en" ? "Issue" : "புகார்",
+      suggest: lang === "en" ? "Suggestion" : "ஆலோசனை"
+    };
+    const placePart = place ? ` (${place})` : "";
+    const itemHtml = `<div class="feed-item"><strong>[${tagMap[formMode]}${placePart}]</strong> ${msg}</div>`;
+    document.getElementById("fb-list").innerHTML = itemHtml + document.getElementById("fb-list").innerHTML;
+    document.getElementById("fb-msg").value = "";
+    document.getElementById("fb-place").value = "";
+  }
+
+  function setLang(newLang) {
+    lang = newLang;
+    document.getElementById("btn-en").classList.toggle("active", lang === "en");
+    document.getElementById("btn-ta").classList.toggle("active", lang === "ta");
+
+    document.getElementById("t-proto").innerText = lang === "en" ? "CMCH Student Prototype" : "CMCH மாணவர் முன்மாதிரி";
+    document.getElementById("t-title").innerText = lang === "en" ? "🏥 CMCH Vazhikatti" : "🏥 CMCH வழிகாட்டி";
+    document.getElementById("t-sub").innerText = lang === "en"
+      ? "Simple campus guide & patient voice tool for Coimbatore Medical College Hospital."
+      : "கோவை அரசு மருத்துவக் கல்லூரி மருத்துவமனைக்கான எளிய வழிகாட்டி.";
+    document.getElementById("t-sec-find").innerText = lang === "en" ? "Find Department / Place" : "பிரிவு / இடத்தைக் கண்டறிய";
+    document.getElementById("t-btn-where").innerText = lang === "en" ? "Where is my dept? →" : "என் பிரிவு எங்கே? →";
+    document.getElementById("t-sec-voice").innerText = lang === "en" ? "Improve CMCH" : "CMCH மேம்பாடு";
+    document.getElementById("t-btn-q").innerText = lang === "en" ? "❓ Ask a Question" : "❓ கேள்வி கேளுங்கள்";
+    document.getElementById("t-btn-r").innerText = lang === "en" ? "⚠️ Report an Issue" : "⚠️ புகார் பதிவு";
+    document.getElementById("t-btn-s").innerText = lang === "en" ? "💡 Share a Suggestion" : "💡 ஆலோசனை வழங்க";
+
+    document.getElementById("t-dept-head").innerText = lang === "en" ? "🧭 Where is My Dept?" : "🧭 என் பிரிவு எங்கே?";
+    document.getElementById("t-dept-hint").innerText = lang === "en"
+      ? "Click ▼ to pick, or type serial number (1–15) or keyword like 'bone', 'scan', 'canteen'."
+      : "பட்டியலுக்கு ▼ அழுத்தவும், அல்லது எண் (1–15) / 'bone', 'scan' என தட்டச்சு செய்யவும்.";
+    document.getElementById("t-lbl-from").innerText = lang === "en" ? "Where am I standing?" : "நான் எங்கே நிற்கிறேன்?";
+    document.getElementById("t-lbl-to").innerText = lang === "en" ? "Where do I want to go?" : "நான் எங்கே செல்ல வேண்டும்?";
+    document.getElementById("t-voice-search-btn").innerText = lang === "en"
+      ? "🎤 Voice Search Destination"
+      : "🎤 குரல் மூலம் தேடல்";
+    document.getElementById("t-speak-btn").innerText = lang === "en"
+      ? "🔊 Listen Slowly (English / தமிழ்)"
+      : "🔊 மெதுவாகக் கேளுங்கள் (English / தமிழ்)";
+    document.getElementById("t-back-home1").innerText = lang === "en" ? "← Back" : "← திரும்ப";
+    document.getElementById("t-back-home2").innerText = lang === "en" ? "← Back" : "← திரும்ப";
+    document.getElementById("t-fb-submit").innerText = lang === "en" ? "Submit" : "சமர்ப்பிக்கவும்";
+    document.getElementById("t-fb-recent").innerText = lang === "en" ? "Recent Entries (Demo)" : "சமீபத்திய பதிவுகள்";
+
+    updateOpBanner();
+
+    if (!document.getElementById("screen-dept").classList.contains("hidden")) {
+      document.getElementById("input-from").value = formatLabel(selectedFrom);
+      document.getElementById("input-to").value = formatLabel(selectedTo);
+      updateSelectionTexts();
+      renderDirections();
+    }
+
+    if (!document.getElementById("screen-form").classList.contains("hidden") && formMode === "question") {
+      document.getElementById("form-heading").innerText = lang === "en" ? "❓ Ask a Question" : "❓ கேள்வி கேளுங்கள்";
+      document.getElementById("t-faq-title").innerText = lang === "en"
+        ? "📋 20 Patient FAQs (CMCH / Coimbatore GH)"
+        : "📋 20 நோயாளி கேள்வி-பதில்கள் (CMCH)";
+      document.getElementById("t-ask-custom").innerText = lang === "en"
+        ? "Ask a New Question"
+        : "புதிய கேள்வி கேட்கவும்";
+      renderFaqs();
+    }
+  }
+
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".combo-wrapper")) {
+      closeAllLists();
+    }
+  });
+
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  }
+
+  updateOpBanner();
+</script>
+</body>
+</html>
