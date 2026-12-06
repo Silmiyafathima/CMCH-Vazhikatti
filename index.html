@@ -477,10 +477,10 @@
   <!-- SCREEN 4: OWNER / ADMIN LOGIN & REPLY INBOX -->
   <div id="screen-admin" class="hidden">
     <h1 id="t-admin-head">🔐 Owner / Admin Console</h1>
-    <p class="sub" id="t-admin-sub">Sign in with Admin PIN (Demo PIN: <strong>1234</strong>) to review tickets and post official replies.</p>
+    <p class="sub" id="t-admin-sub">Sign in with Admin PIN to review tickets and post official replies.</p>
 
     <div id="admin-login-box">
-      <input type="password" id="admin-pin-input" placeholder="Enter Admin PIN (1234)">
+      <input type="password" id="admin-pin-input" placeholder="Enter Admin PIN">
       <button type="button" class="btn btn-main" onclick="loginAdmin()" id="t-admin-login-btn">Unlock Admin Inbox</button>
       <div id="admin-login-err" class="voice-note" style="color:#b91c1c; font-weight:700;"></div>
     </div>
@@ -1059,7 +1059,7 @@
       errEl.innerText = "";
       syncAdminView();
     } else {
-      errEl.innerText = lang === "en" ? "Incorrect PIN. Try 1234." : "தவறான PIN. 1234 என உள்ளிடவும்.";
+      errEl.innerText = lang === "en" ? "Incorrect PIN." : "தவறான PIN.";
     }
   }
 
@@ -1152,6 +1152,13 @@
     document.getElementById("t-fb-submit").innerText = lang === "en" ? "Submit" : "சமர்ப்பிக்கவும்";
     document.getElementById("t-fb-recent").innerText = lang === "en" ? "Submitted Tickets & Replies" : "சமர்ப்பிக்கப்பட்ட பதிவுகள் & பதில்கள்";
 
+    document.getElementById("t-admin-sub").innerText = lang === "en"
+      ? "Sign in with Admin PIN to review tickets and post official replies."
+      : "பதிவுகளைப் பார்க்கவும் பதில் அளிக்கவும் Admin PIN உள்ளிடவும்.";
+    document.getElementById("admin-pin-input").placeholder = lang === "en"
+      ? "Enter Admin PIN"
+      : "Admin PIN உள்ளிடவும்";
+
     updateOpBanner();
     renderSymptomChips();
     renderTicketsFeed();
@@ -1189,4 +1196,4 @@
   renderTicketsFeed();
 </script>
 </body>
-</html>
+</html>S
