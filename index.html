@@ -52,7 +52,7 @@
       border-color: #0f766e;
     }
 
-    /* OP Timing Box right under English/Tamil toggle */
+    /* OP Timing Box */
     .op-banner {
       margin-top: 10px;
       padding: 10px 12px;
@@ -75,14 +75,8 @@
       padding: 4px 10px;
       border-radius: 999px;
     }
-    .status-open {
-      background: #dcfce7;
-      color: #166534;
-    }
-    .status-closed {
-      background: #fee2e2;
-      color: #991b1b;
-    }
+    .status-open { background: #dcfce7; color: #166534; }
+    .status-closed { background: #fee2e2; color: #991b1b; }
 
     h1 {
       color: #0f766e;
@@ -120,8 +114,26 @@
     .btn-q { background: #2563eb; color: #fff; }
     .btn-r { background: #dc2626; color: #fff; }
     .btn-s { background: #16a34a; color: #fff; }
-    .btn-voice { background: #f59e0b; color: #1e293b; }
     .btn-back { background: #64748b; color: #fff; }
+    .btn-admin {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      font-size: 13px;
+      padding: 10px 12px;
+    }
+    .btn-small {
+      padding: 7px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .btn-resolve { background: #0f766e; color: #fff; }
+    .btn-logout { background: #e2e8f0; color: #0f172a; }
+
     .btn-mic {
       width: 100%;
       padding: 9px;
@@ -135,6 +147,27 @@
       cursor: pointer;
     }
 
+    /* Symptom Quick Helper Chips */
+    .symptom-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .symptom-chip {
+      border: 1px solid #99f6e4;
+      background: #f0fdfa;
+      color: #0f766e;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .symptom-chip:hover {
+      background: #ccfbf1;
+    }
+
     /* Searchable Dropdown with Arrow */
     .field-label {
       display: block;
@@ -144,9 +177,7 @@
       margin-bottom: 5px;
       color: #1e293b;
     }
-    .combo-wrapper {
-      position: relative;
-    }
+    .combo-wrapper { position: relative; }
     .combo-box {
       display: flex;
       align-items: center;
@@ -174,9 +205,7 @@
       cursor: pointer;
       color: #0f172a;
     }
-    .arrow-btn:hover {
-      background: #e2e8f0;
-    }
+    .arrow-btn:hover { background: #e2e8f0; }
     .dropdown-list {
       position: absolute;
       left: 0;
@@ -197,12 +226,8 @@
       cursor: pointer;
       border-bottom: 1px solid #f1f5f9;
     }
-    .dropdown-item:last-child {
-      border-bottom: none;
-    }
-    .dropdown-item:hover {
-      background: #ccfbf1;
-    }
+    .dropdown-item:last-child { border-bottom: none; }
+    .dropdown-item:hover { background: #ccfbf1; }
     .selected-pill {
       margin-top: 6px;
       font-size: 12px;
@@ -215,7 +240,7 @@
       border-left: 4px solid #0f766e;
       padding: 12px;
       border-radius: 8px;
-      margin-top: 10px;
+      margin-top: 12px;
       font-size: 14px;
       line-height: 1.55;
     }
@@ -227,9 +252,7 @@
     }
 
     /* FAQ Accordion */
-    .faq-box {
-      margin-bottom: 14px;
-    }
+    .faq-box { margin-bottom: 14px; }
     .faq-item {
       background: #f8fafc;
       border: 1px solid #cbd5e1;
@@ -261,7 +284,7 @@
       line-height: 1.5;
     }
 
-    textarea, input[type="text"] {
+    textarea, input[type="text"], input[type="password"] {
       width: 100%;
       padding: 11px;
       border: 1px solid #cbd5e1;
@@ -269,12 +292,67 @@
       font-size: 14px;
       margin-top: 8px;
     }
+
+    /* Ticket & Reply Cards */
     .feed-item {
-      background: #f1f5f9;
-      padding: 10px;
-      border-radius: 8px;
-      margin-top: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 11px;
+      border-radius: 10px;
+      margin-top: 9px;
       font-size: 13px;
+      line-height: 1.45;
+    }
+    .ticket-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+    .ticket-id {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #0f766e;
+      background: #ccfbf1;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .badge-pending {
+      font-size: 11px;
+      font-weight: 700;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .badge-resolved {
+      font-size: 11px;
+      font-weight: 700;
+      background: #dcfce7;
+      color: #166534;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .admin-reply-box {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: #eff6ff;
+      border-left: 3px solid #2563eb;
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: #1e3a8a;
+    }
+    .receipt-banner {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+      font-size: 13px;
+      font-weight: 600;
     }
     .hidden { display: none; }
   </style>
@@ -312,12 +390,21 @@
     <button class="btn btn-q" onclick="openForm('question')" id="t-btn-q">❓ Ask a Question</button>
     <button class="btn btn-r" onclick="openForm('report')" id="t-btn-r">⚠️ Report an Issue</button>
     <button class="btn btn-s" onclick="openForm('suggest')" id="t-btn-s">💡 Share a Suggestion</button>
+
+    <hr>
+    <button type="button" class="btn btn-admin" onclick="openAdminScreen()" id="t-btn-admin">
+      🔐 Owner / Hospital Admin Login
+    </button>
   </div>
 
   <!-- SCREEN 2: WHERE IS MY DEPT -->
   <div id="screen-dept" class="hidden">
     <h1 id="t-dept-head">🧭 Where is My Dept?</h1>
-    <p class="sub" id="t-dept-hint">Click ▼ to pick, or type serial number (1–15) or keyword like "bone", "scan", "canteen".</p>
+    <p class="sub" id="t-dept-hint">Click ▼ to pick, tap a symptom chip, or type serial number (1–15) or keyword.</p>
+
+    <!-- Quick Symptom-to-Department Helper -->
+    <span class="field-label" style="margin-top:6px;" id="t-symptom-lbl">Quick Symptom Helper (Tap to pick department):</span>
+    <div class="symptom-grid" id="symptom-chips"></div>
 
     <!-- Place 1: Where am I standing? -->
     <label class="field-label" id="t-lbl-from">Where am I standing?</label>
@@ -356,11 +443,6 @@
     <!-- Concept / Route Summary -->
     <div id="directions-box"></div>
 
-    <button type="button" class="btn btn-voice" onclick="speakSlowly()" id="t-speak-btn">
-      🔊 Listen Slowly (English / தமிழ்)
-    </button>
-    <div id="audio-status" class="voice-note"></div>
-
     <button type="button" class="btn btn-back" onclick="showScreen('screen-home')" id="t-back-home1">
       ← Back
     </button>
@@ -369,7 +451,7 @@
   <!-- SCREEN 3: QUESTION / ISSUE / SUGGESTION -->
   <div id="screen-form" class="hidden">
     <h1 id="form-heading">Ask a Question</h1>
-    <p class="sub" id="form-sub">Share your question, issue, or suggestion for CMCH.</p>
+    <p class="sub" id="form-sub">Share your question, issue, or suggestion for CMCH. Every entry gets a Ticket ID.</p>
 
     <!-- 20 Patient FAQs (Shown on "Ask a Question") -->
     <div id="faq-section" class="faq-box hidden">
@@ -382,19 +464,45 @@
     <input type="text" id="fb-place" placeholder="Department / Room / Area (Optional)">
     <textarea id="fb-msg" rows="4" placeholder="Write here..."></textarea>
     <button type="button" class="btn btn-main" onclick="saveFeedback()" id="t-fb-submit">Submit</button>
+    <div id="submit-receipt" class="receipt-banner hidden"></div>
 
-    <h3 id="t-fb-recent">Recent Entries (Demo)</h3>
-    <div id="fb-list">
-      <div class="feed-item"><strong>[Suggestion]</strong> Clearer arrows between Old Block and New Block.</div>
-    </div>
+    <h3 id="t-fb-recent">Submitted Tickets &amp; Replies</h3>
+    <div id="fb-list"></div>
 
     <button type="button" class="btn btn-back" onclick="showScreen('screen-home')" id="t-back-home2">
+      ← Back
+    </button>
+  </div>
+
+  <!-- SCREEN 4: OWNER / ADMIN LOGIN & REPLY INBOX -->
+  <div id="screen-admin" class="hidden">
+    <h1 id="t-admin-head">🔐 Owner / Admin Console</h1>
+    <p class="sub" id="t-admin-sub">Sign in with Admin PIN (Demo PIN: <strong>1234</strong>) to review tickets and post official replies.</p>
+
+    <div id="admin-login-box">
+      <input type="password" id="admin-pin-input" placeholder="Enter Admin PIN (1234)">
+      <button type="button" class="btn btn-main" onclick="loginAdmin()" id="t-admin-login-btn">Unlock Admin Inbox</button>
+      <div id="admin-login-err" class="voice-note" style="color:#b91c1c; font-weight:700;"></div>
+    </div>
+
+    <div id="admin-panel" class="hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <span class="selected-pill" id="t-admin-unlocked">● Admin Unlocked</span>
+        <button type="button" class="btn-small btn-logout" onclick="logoutAdmin()" id="t-admin-lock-btn">Lock</button>
+      </div>
+      <div id="admin-ticket-list"></div>
+    </div>
+
+    <button type="button" class="btn btn-back" onclick="showScreen('screen-home')" id="t-back-home3">
       ← Back
     </button>
   </div>
 </div>
 
 <script>
+  const ADMIN_PIN = "1234";
+  const STORAGE_KEY = "cmch_vazhikatti_tickets_v1";
+
   // First 3 places: NO serial number
   const topPlaces = [
     {
@@ -446,6 +554,18 @@
   ];
 
   const allPlaces = [...topPlaces, ...numberedDepts];
+
+  // Quick Symptom-to-Department Mapping
+  const symptomHelpers = [
+    { deptId: "ortho", en: "🦴 Bone / Joint", ta: "🦴 எலும்பு / மூட்டு" },
+    { deptId: "gynae", en: "🤰 Women / Uterus", ta: "🤰 மகப்பேறு / கருப்பை" },
+    { deptId: "genmed", en: "🌡️ Fever / General", ta: "🌡️ காய்ச்சல் / பொது" },
+    { deptId: "cardio", en: "❤️ Heart / Chest", ta: "❤️ இதயம் / நெஞ்சு" },
+    { deptId: "eye", en: "👁️ Eye / Vision", ta: "👁️ கண் பார்வை" },
+    { deptId: "ent", en: "👂 Ear / Throat", ta: "👂 காது / தொண்டை" },
+    { deptId: "paed", en: "👶 Child Care", ta: "👶 குழந்தை" },
+    { deptId: "emergency", en: "🚨 Emergency", ta: "🚨 அவசரம்" }
+  ];
 
   // 20 Patient FAQs – Coimbatore Medical College Hospital (CMCH / Coimbatore GH)
   const faqs = [
@@ -571,10 +691,40 @@
     }
   ];
 
+  const defaultTickets = [
+    {
+      id: "VZK-1001",
+      type: "suggest",
+      place: "Old Block → New Block",
+      msg: "Clearer arrows between Old Block and New Block.",
+      status: "resolved",
+      reply: "Noted by CMCH navigation team — directional signage added to route guide."
+    }
+  ];
+
   let lang = "en";
   let selectedFrom = allPlaces[0]; // Main Entrance 1
   let selectedTo = allPlaces[3];   // 1. Ortho (Bone)
   let formMode = "question";
+  let adminUnlocked = false;
+  let tickets = loadTickets();
+
+  function loadTickets() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch (e) {}
+    return [...defaultTickets];
+  }
+
+  function saveTickets() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tickets));
+    } catch (e) {}
+  }
 
   function formatLabel(place) {
     if (place.noSerial) {
@@ -586,7 +736,6 @@
   function isOpCurrentlyOpen() {
     const now = new Date();
     const totalMinutes = now.getHours() * 60 + now.getMinutes();
-    // 7:00 AM = 420 mins, 12:00 PM = 720 mins
     return totalMinutes >= 420 && totalMinutes <= 720;
   }
 
@@ -609,15 +758,29 @@
   }
 
   function showScreen(id) {
-    ["screen-home", "screen-dept", "screen-form"].forEach(s => {
+    ["screen-home", "screen-dept", "screen-form", "screen-admin"].forEach(s => {
       document.getElementById(s).classList.add("hidden");
     });
     document.getElementById(id).classList.remove("hidden");
     closeAllLists();
   }
 
+  function renderSymptomChips() {
+    const box = document.getElementById("symptom-chips");
+    box.innerHTML = symptomHelpers.map(s => `
+      <button type="button" class="symptom-chip" onclick="applySymptom('${s.deptId}')">
+        ${lang === "en" ? s.en : s.ta}
+      </button>
+    `).join("");
+  }
+
+  function applySymptom(deptId) {
+    selectPlace("to", deptId);
+  }
+
   function openDeptScreen() {
     showScreen("screen-dept");
+    renderSymptomChips();
     document.getElementById("input-from").value = formatLabel(selectedFrom);
     document.getElementById("input-to").value = formatLabel(selectedTo);
     updateSelectionTexts();
@@ -725,47 +888,6 @@
     document.getElementById("directions-box").innerHTML = `<div class="concept-card">${text}</div>`;
   }
 
-  function findTamilVoice() {
-    const voices = window.speechSynthesis.getVoices();
-    return voices.find(v => v.lang && v.lang.toLowerCase().startsWith("ta"));
-  }
-
-  function speakSlowly() {
-    const c = getConceptText();
-    const statusEl = document.getElementById("audio-status");
-
-    if (!("speechSynthesis" in window)) {
-      statusEl.innerText = lang === "en"
-        ? "Voice feature is not supported in this browser."
-        : "இந்த உலாவியில் குரல் வசதி இல்லை.";
-      return;
-    }
-
-    window.speechSynthesis.cancel();
-
-    if (lang === "ta") {
-      const tamilVoice = findTamilVoice();
-      if (!tamilVoice) {
-        statusEl.innerText = "தமிழ் குரல் (Tamil TTS) இந்த கணினியில் நிறுவப்படவில்லை. Windows Settings → Time & language → Speech பகுதியில் Tamil voice சேர்க்கவும்.";
-        return;
-      }
-      const utter = new SpeechSynthesisUtterance(c.ta);
-      utter.lang = "ta-IN";
-      utter.voice = tamilVoice;
-      utter.rate = 0.65;
-      utter.pitch = 1.0;
-      statusEl.innerText = "மெதுவாக தமிழ் ஒலி இயக்கப்படுகிறது...";
-      window.speechSynthesis.speak(utter);
-    } else {
-      const utter = new SpeechSynthesisUtterance(c.en);
-      utter.lang = "en-IN";
-      utter.rate = 0.65;
-      utter.pitch = 1.0;
-      statusEl.innerText = "Playing slow, clear English voice...";
-      window.speechSynthesis.speak(utter);
-    }
-  }
-
   function startVoiceSearch() {
     const msgEl = document.getElementById("voice-search-msg");
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -779,7 +901,7 @@
 
     const rec = new SpeechRec();
     rec.lang = lang === "en" ? "en-IN" : "ta-IN";
-    msgEl.innerText = lang === "en" ? "Listening... say department name or keyword (e.g. bone)..." : "கேட்கிறது... பிரிவின் பெயரைச் சொல்லவும்...";
+    msgEl.innerText = lang === "en" ? "Listening... say department name or keyword..." : "கேட்கிறது... பிரிவின் பெயரைச் சொல்லவும்...";
 
     rec.onresult = (event) => {
       const spoken = event.results[0][0].transcript.toLowerCase();
@@ -817,10 +939,58 @@
     ans.classList.toggle("hidden");
   }
 
+  function getTypeLabel(type) {
+    const map = {
+      question: lang === "en" ? "Question" : "கேள்வி",
+      report: lang === "en" ? "Issue" : "புகார்",
+      suggest: lang === "en" ? "Suggestion" : "ஆலோசனை"
+    };
+    return map[type] || type;
+  }
+
+  function renderTicketsFeed() {
+    const listEl = document.getElementById("fb-list");
+    if (!tickets.length) {
+      listEl.innerHTML = `<div class="feed-item">${lang === "en" ? "No entries yet." : "பதிவுகள் எதுவும் இல்லை."}</div>`;
+      return;
+    }
+
+    listEl.innerHTML = tickets.map(t => {
+      const placePart = t.place ? ` (${escapeHtml(t.place)})` : "";
+      const statusBadge = t.status === "resolved"
+        ? `<span class="badge-resolved">${lang === "en" ? "Replied / Resolved" : "பதில் அளிக்கப்பட்டது"}</span>`
+        : `<span class="badge-pending">${lang === "en" ? "Pending Review" : "பரிசீலனையில்"}</span>`;
+
+      const replyHtml = t.reply
+        ? `<div class="admin-reply-box"><strong>${lang === "en" ? "CMCH Admin Reply:" : "நிர்வாக பதில்:"}</strong> ${escapeHtml(t.reply)}</div>`
+        : "";
+
+      return `
+        <div class="feed-item">
+          <div class="ticket-top">
+            <span class="ticket-id">${t.id}</span>
+            ${statusBadge}
+          </div>
+          <div><strong>[${getTypeLabel(t.type)}${placePart}]</strong> ${escapeHtml(t.msg)}</div>
+          ${replyHtml}
+        </div>
+      `;
+    }).join("");
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
   function openForm(mode) {
     formMode = mode;
     const h = document.getElementById("form-heading");
     const faqSec = document.getElementById("faq-section");
+    document.getElementById("submit-receipt").classList.add("hidden");
 
     if (mode === "question") {
       h.innerText = lang === "en" ? "❓ Ask a Question" : "❓ கேள்வி கேளுங்கள்";
@@ -841,6 +1011,7 @@
     }
 
     document.getElementById("fb-msg").value = "";
+    renderTicketsFeed();
     showScreen("screen-form");
   }
 
@@ -849,16 +1020,100 @@
     const place = document.getElementById("fb-place").value.trim();
     if (!msg) return;
 
-    const tagMap = {
-      question: lang === "en" ? "Question" : "கேள்வி",
-      report: lang === "en" ? "Issue" : "புகார்",
-      suggest: lang === "en" ? "Suggestion" : "ஆலோசனை"
+    const randomCode = Math.floor(1000 + Math.random() * 9000);
+    const newTicket = {
+      id: `VZK-${randomCode}`,
+      type: formMode,
+      place: place,
+      msg: msg,
+      status: "pending",
+      reply: ""
     };
-    const placePart = place ? ` (${place})` : "";
-    const itemHtml = `<div class="feed-item"><strong>[${tagMap[formMode]}${placePart}]</strong> ${msg}</div>`;
-    document.getElementById("fb-list").innerHTML = itemHtml + document.getElementById("fb-list").innerHTML;
+
+    tickets.unshift(newTicket);
+    saveTickets();
+
+    const receiptEl = document.getElementById("submit-receipt");
+    receiptEl.classList.remove("hidden");
+    receiptEl.innerText = lang === "en"
+      ? `Submitted! Ticket ID: ${newTicket.id}. Open "Owner / Hospital Admin Login" on Home to reply.`
+      : `பதிவு செய்யப்பட்டது! டிக்கெட் எண்: ${newTicket.id}. பதில் அளிக்க முகப்பில் "Admin Login" செல்லவும்.`;
+
     document.getElementById("fb-msg").value = "";
     document.getElementById("fb-place").value = "";
+    renderTicketsFeed();
+  }
+
+  function openAdminScreen() {
+    showScreen("screen-admin");
+    document.getElementById("admin-login-err").innerText = "";
+    document.getElementById("admin-pin-input").value = "";
+    syncAdminView();
+  }
+
+  function loginAdmin() {
+    const entered = document.getElementById("admin-pin-input").value.trim();
+    const errEl = document.getElementById("admin-login-err");
+    if (entered === ADMIN_PIN) {
+      adminUnlocked = true;
+      errEl.innerText = "";
+      syncAdminView();
+    } else {
+      errEl.innerText = lang === "en" ? "Incorrect PIN. Try 1234." : "தவறான PIN. 1234 என உள்ளிடவும்.";
+    }
+  }
+
+  function logoutAdmin() {
+    adminUnlocked = false;
+    syncAdminView();
+  }
+
+  function syncAdminView() {
+    document.getElementById("admin-login-box").classList.toggle("hidden", adminUnlocked);
+    document.getElementById("admin-panel").classList.toggle("hidden", !adminUnlocked);
+    if (adminUnlocked) {
+      renderAdminTickets();
+    }
+  }
+
+  function renderAdminTickets() {
+    const container = document.getElementById("admin-ticket-list");
+    if (!tickets.length) {
+      container.innerHTML = `<div class="feed-item">${lang === "en" ? "No tickets to manage." : "பதிலளிக்க பதிவுகள் இல்லை."}</div>`;
+      return;
+    }
+
+    container.innerHTML = tickets.map((t, idx) => {
+      const placePart = t.place ? ` (${escapeHtml(t.place)})` : "";
+      const statusBadge = t.status === "resolved"
+        ? `<span class="badge-resolved">${lang === "en" ? "Replied" : "பதில் அளிக்கப்பட்டது"}</span>`
+        : `<span class="badge-pending">${lang === "en" ? "Pending" : "நிலுவையில்"}</span>`;
+
+      return `
+        <div class="feed-item">
+          <div class="ticket-top">
+            <span class="ticket-id">${t.id}</span>
+            ${statusBadge}
+          </div>
+          <div><strong>[${getTypeLabel(t.type)}${placePart}]</strong> ${escapeHtml(t.msg)}</div>
+          <input type="text" id="reply-input-${idx}" value="${escapeHtml(t.reply || "")}" placeholder="${lang === "en" ? "Type official response..." : "பதில் எழுதவும்..."}">
+          <button type="button" class="btn-small btn-resolve" onclick="postAdminReply(${idx})">
+            ${lang === "en" ? "Save Reply & Mark Resolved" : "பதிலைச் சேமிக்கவும்"}
+          </button>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function postAdminReply(idx) {
+    const inputEl = document.getElementById("reply-input-" + idx);
+    if (!inputEl || !tickets[idx]) return;
+    const replyText = inputEl.value.trim();
+    tickets[idx].reply = replyText || (lang === "en" ? "Reviewed by CMCH Helpdesk." : "CMCH உதவி மையத்தால் பரிசீலிக்கப்பட்டது.");
+    tickets[idx].status = "resolved";
+    saveTickets();
+    renderAdminTickets();
+    renderTicketsFeed();
   }
 
   function setLang(newLang) {
@@ -877,25 +1132,29 @@
     document.getElementById("t-btn-q").innerText = lang === "en" ? "❓ Ask a Question" : "❓ கேள்வி கேளுங்கள்";
     document.getElementById("t-btn-r").innerText = lang === "en" ? "⚠️ Report an Issue" : "⚠️ புகார் பதிவு";
     document.getElementById("t-btn-s").innerText = lang === "en" ? "💡 Share a Suggestion" : "💡 ஆலோசனை வழங்க";
+    document.getElementById("t-btn-admin").innerText = lang === "en" ? "🔐 Owner / Hospital Admin Login" : "🔐 நிர்வாக உள்நுழைவு (Admin)";
 
     document.getElementById("t-dept-head").innerText = lang === "en" ? "🧭 Where is My Dept?" : "🧭 என் பிரிவு எங்கே?";
     document.getElementById("t-dept-hint").innerText = lang === "en"
-      ? "Click ▼ to pick, or type serial number (1–15) or keyword like 'bone', 'scan', 'canteen'."
-      : "பட்டியலுக்கு ▼ அழுத்தவும், அல்லது எண் (1–15) / 'bone', 'scan' என தட்டச்சு செய்யவும்.";
+      ? "Click ▼ to pick, tap a symptom chip, or type serial number (1–15) or keyword."
+      : "பட்டியலுக்கு ▼ அழுத்தவும், அறிகுறியைத் தொடவும், அல்லது எண் (1–15) தட்டச்சு செய்யவும்.";
+    document.getElementById("t-symptom-lbl").innerText = lang === "en"
+      ? "Quick Symptom Helper (Tap to pick department):"
+      : "விரைவு அறிகுறி உதவி (பிரிவைத் தேர்ந்தெடுக்கவும்):";
     document.getElementById("t-lbl-from").innerText = lang === "en" ? "Where am I standing?" : "நான் எங்கே நிற்கிறேன்?";
     document.getElementById("t-lbl-to").innerText = lang === "en" ? "Where do I want to go?" : "நான் எங்கே செல்ல வேண்டும்?";
     document.getElementById("t-voice-search-btn").innerText = lang === "en"
       ? "🎤 Voice Search Destination"
       : "🎤 குரல் மூலம் தேடல்";
-    document.getElementById("t-speak-btn").innerText = lang === "en"
-      ? "🔊 Listen Slowly (English / தமிழ்)"
-      : "🔊 மெதுவாகக் கேளுங்கள் (English / தமிழ்)";
     document.getElementById("t-back-home1").innerText = lang === "en" ? "← Back" : "← திரும்ப";
     document.getElementById("t-back-home2").innerText = lang === "en" ? "← Back" : "← திரும்ப";
+    document.getElementById("t-back-home3").innerText = lang === "en" ? "← Back" : "← திரும்ப";
     document.getElementById("t-fb-submit").innerText = lang === "en" ? "Submit" : "சமர்ப்பிக்கவும்";
-    document.getElementById("t-fb-recent").innerText = lang === "en" ? "Recent Entries (Demo)" : "சமீபத்திய பதிவுகள்";
+    document.getElementById("t-fb-recent").innerText = lang === "en" ? "Submitted Tickets & Replies" : "சமர்ப்பிக்கப்பட்ட பதிவுகள் & பதில்கள்";
 
     updateOpBanner();
+    renderSymptomChips();
+    renderTicketsFeed();
 
     if (!document.getElementById("screen-dept").classList.contains("hidden")) {
       document.getElementById("input-from").value = formatLabel(selectedFrom);
@@ -914,6 +1173,10 @@
         : "புதிய கேள்வி கேட்கவும்";
       renderFaqs();
     }
+
+    if (!document.getElementById("screen-admin").classList.contains("hidden") && adminUnlocked) {
+      renderAdminTickets();
+    }
   }
 
   document.addEventListener("click", (e) => {
@@ -922,12 +1185,8 @@
     }
   });
 
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.getVoices();
-    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
-  }
-
   updateOpBanner();
+  renderTicketsFeed();
 </script>
 </body>
 </html>
